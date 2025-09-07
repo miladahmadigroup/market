@@ -1,0 +1,342 @@
+/* Chart Styles for Trading AI */
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin: 20px 0;
+}
+
+.chart-wrapper {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 25px;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f5f5f5;
+}
+
+.chart-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.chart-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.chart-controls select {
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.chart-controls button {
+    padding: 5px 12px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.chart-controls button:hover {
+    background: #5a6fd8;
+}
+
+/* Chart.js customizations */
+.chartjs-tooltip {
+    background: rgba(0, 0, 0, 0.8) !important;
+    color: white !important;
+    border-radius: 8px !important;
+    padding: 10px !important;
+    font-size: 12px !important;
+}
+
+/* Price chart specific */
+.price-chart {
+    height: 250px;
+}
+
+.volume-chart {
+    height: 100px;
+    margin-top: 10px;
+}
+
+/* Portfolio allocation chart */
+.allocation-chart {
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Performance chart */
+.performance-chart {
+    height: 200px;
+}
+
+/* Chart legends */
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+/* Chart loading state */
+.chart-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    color: #666;
+    font-size: 14px;
+}
+
+.chart-loading::before {
+    content: '⏳';
+    margin-left: 8px;
+    animation: spin 1s linear infinite;
+}
+
+/* Chart error state */
+.chart-error {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    color: #f44336;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Responsive charts */
+@media (max-width: 768px) {
+    .chart-container {
+        height: 250px;
+    }
+    
+    .chart-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    .chart-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* Mini charts for dashboard */
+.mini-chart {
+    height: 60px;
+    margin: 10px 0;
+}
+
+.mini-chart canvas {
+    max-height: 60px !important;
+}
+
+/* Sparkline charts */
+.sparkline {
+    height: 30px;
+    width: 100px;
+}
+
+/* Chart animations */
+@keyframes chartFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chart-animated {
+    animation: chartFadeIn 0.5s ease-out;
+}
+
+/* Real-time chart updates */
+.chart-updating {
+    border: 2px solid #4CAF50;
+    border-radius: 12px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        border-color: #4CAF50;
+    }
+    50% {
+        border-color: rgba(76, 175, 80, 0.5);
+    }
+    100% {
+        border-color: #4CAF50;
+    }
+}
+
+/* Chart toolbar */
+.chart-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 15px;
+}
+
+.chart-timeframe-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.timeframe-btn {
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.timeframe-btn:hover {
+    background: #f5f5f5;
+}
+
+.timeframe-btn.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+/* Chart overlays */
+.chart-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    z-index: 10;
+}
+
+.chart-no-data {
+    text-align: center;
+    color: #666;
+    padding: 40px;
+}
+
+.chart-no-data::before {
+    content: '📊';
+    display: block;
+    font-size: 48px;
+    margin-bottom: 10px;
+    opacity: 0.5;
+}
+
+/* Candlestick chart styles */
+.candlestick-chart .bullish {
+    fill: #4CAF50;
+    stroke: #4CAF50;
+}
+
+.candlestick-chart .bearish {
+    fill: #f44336;
+    stroke: #f44336;
+}
+
+/* Volume indicators */
+.volume-high {
+    color: #4CAF50;
+    font-weight: 600;
+}
+
+.volume-low {
+    color: #f44336;
+    font-weight: 600;
+}
+
+.volume-normal {
+    color: #666;
+}
+
+/* Chart comparison mode */
+.chart-comparison {
+    position: relative;
+}
+
+.chart-comparison::after {
+    content: 'مقایسه';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .chart-wrapper {
+        background: #2a2a2a;
+        color: white;
+    }
+    
+    .chart-title {
+        color: white;
+    }
+    
+    .chart-toolbar {
+        border-bottom-color: #444;
+    }
+    
+    .timeframe-btn {
+        background: #444;
+        color: white;
+        border-color: #555;
+    }
+    
+    .timeframe-btn:hover {
+        background: #555;
+    }
+}
